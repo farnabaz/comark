@@ -86,19 +86,3 @@ export default defineConfig({
   plugins: [vue(), comark()],
 })
 ```
-
-Pass `comark({ prose: false })` to opt out of the auto-registered prose components.
-
-## Using with Nuxt
-
-For Nuxt, use [`@comark/nuxt`](https://comark.dev/rendering/nuxt) which auto-imports the `<Markdown>` component and wires up `~/components/prose` overrides.
-
-## Documentation
-
-Full guide and API reference at [comark.dev/rendering/vue](https://comark.dev/rendering/vue).
-
-## License
-
-Made with ❤️
-
-Published under [MIT License](https://github.com/comarkdown/comark/blob/main/LICENSE).

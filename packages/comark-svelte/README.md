@@ -56,19 +56,3 @@ pnpm add @comark/svelte
 Heads up!
 ::
 ```
-
-### Streaming
-
-```svelte
-<Markdown value={content} streaming={isStreaming} caret />
-```
-
-## Documentation
-
-Full guide and API reference at [comark.dev/rendering/svelte](https://comark.dev/rendering/svelte).
-
-## License
-
-Made with ❤️
-
-Published under [MIT License](https://github.com/comarkdown/comark/blob/main/LICENSE).
