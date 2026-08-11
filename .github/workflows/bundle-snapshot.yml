@@ -111,11 +111,15 @@ jobs:
             }
 
             // Keep the interesting part of the vitest output: the snapshot diff.
-            const log = read('output.txt')
-            const lines = log.split('\n')
+            // Trim the leading noise, and stop before vitest's summary and the
+            // raw `::error` workflow annotations, which are unreadable in a comment.
+            const lines = read('output.txt').split('\n')
             const start = lines.findIndex((l) => /Snapshot\s+.*mismatched|FAIL|AssertionError/.test(l))
-            const excerpt = (start === -1 ? lines : lines.slice(start))
+            const rest = start === -1 ? lines : lines.slice(start)
+            const end = rest.findIndex((l) => /^\s*(Snapshots|Test Files)\s+\d|^::(error|warning)/.test(l))
+            const excerpt = (end === -1 ? rest : rest.slice(0, end))
               .join('\n')
+              .trimEnd()
               .slice(0, 20_000)
 
             const workflowUrl = `${context.serverUrl}/${owner}/${repo}/actions/workflows/bundle-snapshot.yml`
