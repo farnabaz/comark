@@ -66,7 +66,7 @@ describe('package bundle size', { timeout: 60_000 }, () => {
         "@comark/nuxt": "11.4k (54 files)",
         "@comark/react": "43.1k (70 files)",
         "@comark/svelte": "43.1k (78 files)",
-        "@comark/vue": "60.0k (74 files)",
+        "@comark/vue": "59.5k (74 files)",
         "comark": "410k (154 files)",
       }
     `)
