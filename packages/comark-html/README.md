@@ -91,3 +91,11 @@ Full guide and API reference at [comark.dev/rendering/html](https://comark.dev/r
 Made with ❤️
 
 Published under [MIT License](https://github.com/comarkdown/comark/blob/main/LICENSE).
+
+<!-- TEMP: bundle-snapshot CI test, revert me -->
+
+## Temporary bundle-size probe
+
+This section exists only to shift the published package size so the
+`bundle-snapshot` workflow can be exercised end to end. It is reverted
+immediately after the workflow has been verified. See PR #349.
