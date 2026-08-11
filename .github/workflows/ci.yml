@@ -1,5 +1,19 @@
 name: ci
 
+# LAB COPY — trimmed for testing `bundle-snapshot.yml` on farnabaz/comark.
+#
+# Differences from upstream `comarkdown/comark`:
+#   - drops `playwright install`, `pnpm lint`, `pnpm test` (slow, unrelated)
+#   - drops the `pkg-pr-new` publish step (the app is not installed on this fork,
+#     so it fails and would abort the job before the bundle check runs)
+#
+# The contract that `bundle-snapshot.yml` depends on is preserved exactly:
+#   - the workflow is named `ci`
+#   - the bundle step carries `id: bundle`
+#   - a `bundle-report` artifact holds pr-number / outcome / output.txt
+#
+# DO NOT port this file back to upstream.
+
 on:
   push:
     branches:
@@ -17,21 +31,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           package-manager-cache: false
-          node-version: '24'
+          node-version: "24"
       - run: npm i -g --force corepack && corepack enable
       - run: pnpm install
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm dev:prepare
-      - run: pnpm lint
       - run: pnpm prepack
-      - run: pnpm test
-      - name: Publish
-        run: pnpx pkg-pr-new publish --pnpm './packages/*'
       - name: Check package bundle size
         id: bundle
         shell: bash
         env:
-          NO_COLOR: '1'
+          NO_COLOR: "1"
         run: |
           set -o pipefail
           pnpm vitest run bundle 2>&1 | tee bundle-check.log
