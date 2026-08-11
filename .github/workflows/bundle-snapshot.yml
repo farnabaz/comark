@@ -168,8 +168,11 @@ jobs:
          (github.event.action == 'created' && contains(github.event.comment.body, '/update-bundle-snapshot'))))
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
-      pull-requests: read
+      # `write`, not `read`: reacting to a comment on a pull request goes through
+      # the pull-requests scope even via the `issues` API.
+      pull-requests: write
     outputs:
       authorized: ${{ steps.check.outputs.authorized }}
       pr: ${{ steps.check.outputs.pr }}
@@ -201,14 +204,19 @@ jobs:
             })
             const allowed = ['admin', 'maintain', 'write'].includes(perm.permission)
 
+            // Acknowledge the click. Cosmetic only — never fail the run over it.
             const commentId = context.payload.comment?.id
             if (commentId) {
-              await github.rest.reactions.createForIssueComment({
-                owner,
-                repo,
-                comment_id: commentId,
-                content: allowed ? 'eyes' : '-1',
-              })
+              try {
+                await github.rest.reactions.createForIssueComment({
+                  owner,
+                  repo,
+                  comment_id: commentId,
+                  content: allowed ? 'eyes' : '-1',
+                })
+              } catch (error) {
+                core.warning(`Could not react to the comment: ${error.message}`)
+              }
             }
 
             if (!allowed) {
